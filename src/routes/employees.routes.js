@@ -1,27 +1,19 @@
-// Proyecto modificado por Shirley Arango Cardona
+// src/routes/employees.routes.js
 import { Router } from "express";
 import {
-  createEmployee,
-  deleteEmployee,
-  getEmployee,
   getEmployees,
+  getEmployee,
+  createEmployee,
   updateEmployee,
+  deleteEmployee
 } from "../controllers/employees.controller.js";
 
 const router = Router();
 
-// GET all Employees
 router.get("/employees", getEmployees);
-
-// GET An Employee
 router.get("/employees/:id", getEmployee);
-
-// DELETE An Employee
-router.delete("/employees/:id", deleteEmployee);
-
-// INSERT An Employee
 router.post("/employees", createEmployee);
-
-router.patch("/employees/:id", updateEmployee);
+router.put("/employees/:id", updateEmployee);
+router.delete("/employees/:id", deleteEmployee);
 
 export default router;

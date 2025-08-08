@@ -1,22 +1,22 @@
-// Proyecto modificado por Shirley Arango Cardona
+// src/app.js
 import express from "express";
 import morgan from "morgan";
-
 import employeesRoutes from "./routes/employees.routes.js";
-import indexRoutes from "./routes/index.routes.js";
+import basicAuthMiddleware from "./middlewares/basicAuth.js";
+import errorHandler from "./middlewares/errorHandler.js";
 
 const app = express();
 
-// Middlewares
+// Middleware para registrar solicitudes
 app.use(morgan("dev"));
+
+// Middleware para procesar JSON
 app.use(express.json());
 
-// Routes
-app.use("/", indexRoutes);
-app.use("/api", employeesRoutes);
+// Rutas con autenticación básica
+app.use("/api", basicAuthMiddleware, employeesRoutes);
 
-app.use((req, res, next) => {
-  res.status(404).json({ message: "Not found" });
-});
+// Middleware para manejo de errores
+app.use(errorHandler);
 
 export default app;
